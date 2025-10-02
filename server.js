@@ -4,22 +4,28 @@
 
   app.use(express.json());
 
-  // post soma
-  app.post("/soma/:num1/:num2", (req, res) => {
-    if (isNaN(req.params.num1) || isNaN(req.params.num2)) {
-    return res.status(400).send("digite um numero valido nos dois parametros");
-  } else {
+  // post login
+  app.post("/login/:user/:password", (req, res) => {
     try {
-      const num1 = Number(req.params.num1);
-      const num2 = Number(req.params.num2);
-      const resultado = num1 + num2;
-      
-      console.log(`${resultado}`);
+      const user = (req.body.user);
+      const password = (req.body.password);
+ if (user === "admin" && password === "1234") {
+    
+      res.status(200).json({
+        message: `Login bem-sucedido! Bem-vindo, ${user}!`,
+      });
+    } else {
+
+      res.status(401).json({
+        message: "Credenciais inválidas.",
+        usuarioInformado: user,
+      });
+    }
+      console.log(`${user}`);
 
       res.status(201).json({
         message: "Dados recebidos com sucesso no servidor",
-        soma: { num1, num2 },
-        resultado: {resultado}
+        resultado: {user}
       });
 
       // erro solicitação
@@ -30,7 +36,7 @@
         errorMessage: error.message,
       });
     }
-  }});
+  });
 
   app.listen(PORT, () => {
     console.log(`Servidor respondendo em: http://localhost:${PORT}`);
