@@ -4,36 +4,32 @@ const PORT = 8081;
 
 app.use(express.json());
 
-
-app.post('/produtos', (req, res) => {
+// post informações
+app.post("/informacoes", (req, res) => {
   try {
-    // forma 1 - desestruturação
-    // const {id, descricao, valor} = req.body.dadosProdutos;
-    // const {nome, cpf} = req
-    
-    
-    // // forma 2 = desestruturação
-    // const { dadosProdutos, dadosCliente } = req.body;
+    const { nome, idade, time } = req.body.informacoes;
+    if (!nome || !idade || !time) {
+      return res.status(400).json({
+        message: "preencha todos os campos",
+      });
+    }
+    console.log(`Olá, ${nome}! Você tem ${idade} anos e torce para o ${time}!`);
 
+    res.status(201).json({
+      message: "Dados recebidos com sucesso no servidor",
+      informacoes: { nome, idade, time },
+    });
 
-      
-    // forma 3 = desestruturação
-    const { dadosProdutos:{id, descricao, valor}, dadosCliente:{nome, cpf} = req.body.dadosProdutos;
-
-    console.log(id, descricao, valor);
-    console.log(nome, cpf);
-
-  
-
-console.log(id, descricao, valor);
-res.status(201).json({ result: `dados recebidos com sucesso no servidor` });
-
+    // erro solicitação
   } catch (error) {
-console.error(error);
-res.status(500).json({ message: 'ocorreu um erro ao processar a solicitação', errorMessage: error.message })
-}
-})
+    console.error(error);
+    res.status(500).json({
+      message: "Ocorreu um erro ao processar a solicitação",
+      errorMessage: error.message,
+    });
+  }
+});
 
 app.listen(PORT, () => {
   console.log(`Servidor respondendo em: http://localhost:${PORT}`);
-}); 
+});
