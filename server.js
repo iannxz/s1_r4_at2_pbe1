@@ -1,35 +1,37 @@
-const express = require("express");
-const app = express();
-const PORT = 8081;
+  const express = require("express");
+  const app = express();
+  const PORT = 8081;
 
-app.use(express.json());
+  app.use(express.json());
 
-// post informações
-app.post("/informacoes", (req, res) => {
-  try {
-    const { nome, idade, time } = req.body.informacoes;
-    if (!nome || !idade || !time) {
-      return res.status(400).json({
-        message: "preencha todos os campos",
+  // post soma
+  app.post("/soma/:num1/:num2", (req, res) => {
+    if (isNaN(req.params.num1) || isNaN(req.params.num2)) {
+    return res.status(400).send("digite um numero valido nos dois parametros");
+  } else {
+    try {
+      const num1 = Number(req.params.num1);
+      const num2 = Number(req.params.num2);
+      const resultado = num1 + num2;
+      
+      console.log(`${resultado}`);
+
+      res.status(201).json({
+        message: "Dados recebidos com sucesso no servidor",
+        soma: { num1, num2 },
+        resultado: {resultado}
+      });
+
+      // erro solicitação
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({
+        message: "Ocorreu um erro ao processar a solicitação",
+        errorMessage: error.message,
       });
     }
-    console.log(`Olá, ${nome}! Você tem ${idade} anos e torce para o ${time}!`);
+  }});
 
-    res.status(201).json({
-      message: "Dados recebidos com sucesso no servidor",
-      informacoes: { nome, idade, time },
-    });
-
-    // erro solicitação
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      message: "Ocorreu um erro ao processar a solicitação",
-      errorMessage: error.message,
-    });
-  }
-});
-
-app.listen(PORT, () => {
-  console.log(`Servidor respondendo em: http://localhost:${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Servidor respondendo em: http://localhost:${PORT}`);
+  });
