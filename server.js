@@ -5,14 +5,14 @@
   app.use(express.json());
 
   // post soma
-  app.post("/soma/:num1/:num2/:num3", (req, res) => {
-    if (isNaN(req.params.num1) || isNaN(req.params.num2)|| isNaN(req.params.num3  )) {
+  app.post("/soma/", (req, res) => {
+    if (isNaN(req.body.num1) || isNaN(req.body.num2)|| isNaN(req.body.num3  )) {
     return res.status(400).send("digite um numero valido nos dois parametros");
   } else {
     try {
-      const num1 = Number(req.params.num1);
-      const num2 = Number(req.params.num2);
-      const num3 = Number(req.params.num2);
+      const num1 = Number(req.body.num1);
+      const num2 = Number(req.body.num2);
+      const num3 = Number(req.body.num3);
 
       const resultado = num1 + num2 + num3;
       
