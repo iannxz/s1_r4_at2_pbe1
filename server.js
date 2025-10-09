@@ -5,23 +5,23 @@
   app.use(express.json());
 
   // post login
-  app.post("/login/:user/:password", (req, res) => {
+  app.post("/login", (req, res) => {
     try {
-      const user = (req.body.user);
-      const password = (req.body.password);
+    const user = req.query.user;
+    const password = req.query.password;
  if (user === "admin" && password === "1234") {
     
       res.status(200).json({
-        message: `Login bem-sucedido! Bem-vindo, ${user}!`,
+        message: `login bem sucedido!`,
       });
     } else {
 
       res.status(401).json({
         message: "Credenciais inválidas.",
-        usuarioInformado: user,
+        login: {user}
       });
     }
-      console.log(`${user}`);
+  
 
       res.status(201).json({
         message: "Dados recebidos com sucesso no servidor",
