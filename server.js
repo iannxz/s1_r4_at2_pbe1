@@ -7,7 +7,7 @@ app.use(express.json());
 // post informações
 app.post("/informacoes", (req, res) => {
   try {
-    const { nome, idade, time } = req.body.informacoes;
+    const { nome, idade, time } = req.body;
     if (!nome || !idade || !time) {
       return res.status(400).json({
         message: "preencha todos os campos",
