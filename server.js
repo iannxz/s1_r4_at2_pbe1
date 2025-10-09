@@ -5,20 +5,22 @@
   app.use(express.json());
 
   // post soma
-  app.post("/soma/:num1/:num2", (req, res) => {
-    if (isNaN(req.params.num1) || isNaN(req.params.num2)) {
+  app.post("/soma/:num1/:num2/:num3", (req, res) => {
+    if (isNaN(req.params.num1) || isNaN(req.params.num2)|| isNaN(req.params.num3  )) {
     return res.status(400).send("digite um numero valido nos dois parametros");
   } else {
     try {
       const num1 = Number(req.params.num1);
       const num2 = Number(req.params.num2);
-      const resultado = num1 + num2;
+      const num3 = Number(req.params.num2);
+
+      const resultado = num1 + num2 + num3;
       
       console.log(`${resultado}`);
 
       res.status(201).json({
         message: "Dados recebidos com sucesso no servidor",
-        soma: { num1, num2 },
+        soma: { num1, num2, num3 },
         resultado: {resultado}
       });
 
