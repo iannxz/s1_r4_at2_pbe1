@@ -1,4 +1,3 @@
-ex3
   const express = require("express");
   const app = express();
   const PORT = 8081;
@@ -8,8 +7,8 @@ ex3
   // post login
   app.post("/login", (req, res) => {
     try {
-    const user = req.query.user;
-    const password = req.query.password;
+    const user = req.body.user;
+    const password = req.body.password;
  if (user === "admin" && password === "1234") {
     
       res.status(200).json({
@@ -26,7 +25,7 @@ ex3
 
       res.status(201).json({
         message: "Dados recebidos com sucesso no servidor",
-        resultado: {user}
+
       });
 
       // erro solicitação
